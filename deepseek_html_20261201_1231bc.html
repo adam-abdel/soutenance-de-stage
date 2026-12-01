@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<title>Portfolio website - ADAM</title>
+<style>
+/* ============================================================
+   STYLE.CSS (page principale)
+   ============================================================ */
+*{padding:0;margin:0;box-sizing:border-box;font-family:'poppins',sans-serif;list-style:none;scroll-behavior:smooth;text-decoration:none;}
+:root{
+  --text-color:#f5f5f5;--hover-color:#12f7ff;--bg-color:#250821;--second-bg-color:#292e33;
+  --big-font:2.5rem;--normal-font:2rem;--neon-box-shadow:0 0 .5rem #12f7ff;--h2-font:3rem;
+  --font-neon-text-shadow:0 0 10px rgba(18,247,255,0.3),0 0 20px rgba(18,247,255,0.3),0 0 30px rgba(18,247,255,0.3),0 0 40px rgba(18,247,255,0.3),0 0 70px rgba(18,247,255,0.3),0 0 80px rgba(18,247,255,0.3),0 0 100px rgba(18,247,255,0.3),0 0 150px rgba(18,247,255,0.3);
+}
+body{background-color:var(--bg-color);color:var(--text-color)}
+header{display:flex;align-items:center;justify-content:space-between;width:100%;padding:20px 10%;position:fixed;top:0;left:0;z-index:1000;}
+.logo{font-size:26px;font-weight:700;letter-spacing:1px;}
+span{color:var(--hover-color);}
+.navlist{display:flex;}
+.navlist a{display:inline-block;color:var(--text-color);font-weight:500;padding:10px 20px;animation:slideAnimation 1s ease forwards;animation-delay:calc(.3s * var(--i));opacity:0;}
+@keyframes slideAnimation{0%{opacity:0;transform:translateY(100px);}100%{opacity:1;transform:translateY(0);}}
+.navlist a:hover{color:var(--hover-color);text-shadow:0 0 10px rgba(18,247,255,0.6),0 0 20px rgba(18,247,255,0.6),0 0 30px rgba(18,247,255,0.6),0 0 40px rgba(18,247,255,0.6),0 0 70px rgba(18,247,255,0.6),0 0 80px rgba(18,247,255,0.6),0 0 100px rgba(18,247,255,0.6),0 0 150px rgba(18,247,255,0.6);}
+#menu-icon{font-size:1.8rem;z-index:10001;cursor:pointer;margin-left:25px;background-color:var(--hover-color);border-radius:3px;color:var(--second-bg-color);display:none;}
+section{padding:100px 10%;}
+.home{min-height:100vh;height:100%;width:100%;display:grid;grid-template-columns:repeat(2,1fr);align-items:center;grid-gap:4em;}
+.home-content{max-width:600px;}
+.home-content h1{font-size:var(--big-font);font-weight:700;}
+.change-text{font-size:1.5rem;font-weight:600;}
+.change-text h3{display:inline-flex;margin:0;vertical-align:top;}
+.change-text h3 .word{position:absolute;display:flex;opacity:0;}
+.change-text h3 .word .letter{transform-origin:center center 25px;}
+.change-text h3 .word .letter.out{transform:rotateX(90deg);transition:0.32s cubic-bezier(0.6,0,0.7,0.2);}
+.change-text h3 .word .letter.in{transition:0.38s ease;}
+.change-text h3 .word .letter.behind{transform:rotateX(-90deg);}
+.home-content p{color:#bdbdbd;line-height:1.6;}
+.info-box{display:inline-flex;justify-content:space-between;align-items:center;width:300px;margin:1rem 0 2rem;font-weight:600;color:var(--text-color);font-size:1rem;}
+.info-box span{font-size:.9rem;color:#bdbdbd}
+.btn-box{display:flex;justify-content:space-between;width:320px;height:45px;}
+.btn-box .btn,.btn{display:inline-flex;justify-content:center;align-items:center;width:150px;height:100%;background:var(--hover-color);color:var(--bg-color);font-size:1rem;letter-spacing:1px;font-weight:600;transition:.6s;box-shadow:var(--neon-box-shadow);border-radius:5px;position:relative;overflow:hidden;z-index:1;border:2px solid var(--hover-color);}
+.btn:before{content:"";position:absolute;top:0;left:0;background:var(--bg-color);width:0;height:100%;z-index:-1;transition:0.4s;}
+.btn:hover::before{width:100%;}
+.btn:hover{color:var(--hover-color);}
+.btn:nth-child(2){background:var(--bg-color);color:var(--hover-color)}
+.btn:nth-child(2):hover{color:var(--bg-color)}
+.btn:nth-child(2)::before{background-color:var(--hover-color);}
+.social-icons{margin-top:8rem;display:flex;justify-content:space-between;width:220px;height:40px;}
+.social-icons a{display:inline-flex;width:50px;height:100%;justify-content:center;align-items:center;background:var(--bg-color);color:var(--hover-color);border:2px solid var(--hover-color);transition:.6s;box-shadow:0 0 0.3rem;border-radius:5px;position:relative;z-index:1;overflow:hidden;}
+.social-icons a i{font-size:1.5rem;}
+.social-icons a:hover{color:var(--bg-color)}
+.social-icons a::before{content:"";position:absolute;left:0;top:0;width:0;height:100%;background:var(--hover-color);transition:.6s;z-index:-1;}
+.social-icons a:hover::before{width:100%;}
+.home-image{position:relative;}
+.img-box{text-align:center;}
+.img-box img{width:100%;max-width:350px;height:auto;}
+.liquid-shape{position:absolute;width:100%;height:100%;z-index:-1;top:10%;}
+.liquid-shape:nth-child(2){filter:blur(50px)}
+.about{display:flex;justify-content:center;align-items:center;grid-gap:2em;background:var(--second-bg-color);}
+.about .img-about{text-align:center;position:relative;}
+.about .img-about img{max-width:400px;height:auto;}
+.about-content span{color:#fdfdfd;font-size:.8rem;font-weight:200;letter-spacing:2px;text-transform:uppercase;}
+.about-content h2{color:var(--hover-color);font-weight:700;font-size:var(--normal-font);}
+.about-content h3{font-weight:600;font-size:1.5rem;margin-bottom:.2rem;}
+.about-content p{color:#fdfdfd;font-weight:300;margin-bottom:1.5rem;}
+.info-about1,.info-about2,.info-about3{background:var(--bg-color);font-size:.5rem;position:absolute;padding:10px;width:90px;height:90px;border-radius:69% 31% 66% 34% / 21% 30% 70% 79%;display:block;box-shadow:var(--neon-box-shadow);border:1px solid var(--hover-color);outline:2px solid var(--bg-color);z-index:100;animation:morph 6s linear infinite;}
+.info-about1{left:10%;top:34%;}
+.info-about2{left:66%;top:15%;}
+.info-about3{left:61%;top:70%;}
+@keyframes morph{0%,100%{border-radius:40% 60% 70% 30% / 40% 40% 60% 50%;}30%{border-radius:70% 30% 50% 50% / 30% 30% 70% 70%;}60%{border-radius:100% 60% 60% 100% / 100% 100% 60% 60%;}80%{border-radius:69% 31% 66% 34% / 21% 30% 70% 79%;}}
+.img-about span{color:var(--hover-color);font-size:1rem;font-weight:600;}
+.main-text{width:100%;text-align:center;margin-bottom:2rem;color:var(--hover-color);}
+.main-text h2{font-weight:700;font-size:var(--normal-font);}
+.main-text span{color:#fdfdfd;font-style:.8rem;font-weight:200;letter-spacing:2px;text-transform:uppercase;}
+.section-services{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;grid-gap:2rem;}
+.section-services .service-box{flex:1 1 18rem;padding:2rem 1rem 2rem;text-align:center;background:var(--second-bg-color);transition:transform .4s;border-radius:10px;}
+.service-btn{width:auto;justify-content:center;}
+.service-box:hover{transform:translateY(-.7rem);}
+.service-icon{border:2px solid var(--hover-color);padding:2rem;background:var(--bg-color);display:flex;align-items:center;font-size:3rem;border-radius:50%;position:relative;color:var(--hover-color);box-shadow:var(--neon-box-shadow);}
+.service-box h3{margin-top:10px;font-size:1.5rem;}
+.service-box p{margin:.5rem 0 1.5rem 0;font-weight:300;letter-spacing:1px;color:#bdbdbd;line-height:1.6;}
+.skills{background:var(--second-bg-color);}
+.skill-main{width:100%;display:grid;grid-template-columns:repeat(2,1fr);grid-row-gap:30px;grid-column-gap:50px;}
+.skill-bar{margin-bottom:2.3rem;}
+.skill-main h3{margin-bottom:2rem;font-size:var(--normal-font);text-align:center;}
+.skill-left .skill-bar .info{display:flex;justify-content:space-between;align-items:center;padding:0 10px;}
+.skill-left .skill-bar .bar{width:100%;height:10px;background-color:var(--bg-color);border-radius:25px;margin-top:10px;position:relative;}
+.skill-bar .bar span{height:100%;position:absolute;left:0;background-color:var(--hover-color);border-radius:25px;box-shadow:var(--neon-box-shadow);}
+.skill-bar .bar .html{width:72%;animation:html 2s;}
+.skill-bar .bar .figma{width:90%;animation:figma 3s;}
+.skill-bar .bar .css{width:62%;animation:css 3s;}
+.skill-bar .bar .javascript{width:80%;animation:javascript 4s;}
+@keyframes html{0%{width:0%;}100%{width:72%;}}
+@keyframes figma{0%{width:0%;}100%{width:90%;}}
+@keyframes css{0%{width:0%;}100%{width:62%;}}
+@keyframes javascript{0%{width:0%;}100%{width:80%;}}
+.proffessional{display:grid;grid-template-columns:1fr 1fr;}
+.box{margin:10px 0;flex:1 1 15rem;position:relative;}
+.circle{width:100%;height:120px;display:flex;justify-content:center;align-items:center;}
+.box .text{text-align:center;color:#fff;font-size:1rem;}
+.box .text big{font:400;letter-spacing:1px;position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);}
+.box .text small{display:block;font-weight:600;}
+.circle .points{width:2px;height:10px;background-color:var(--bg-color);position:absolute;border-radius:3px;transform:rotate(calc(var(--i)*var(--rot))) translateY(-45px);}
+@keyframes glow{0%{background:var(--bg-color);box-shadow:none;}100%{background:var(--hover-color);box-shadow:var(--neon-box-shadow);}}
+.points.marked{animation:glow 0.04s linear forwards;animation-delay:calc(var(--i)*0.05s);}
+.portfolio-gallery{display:grid;width:100%;grid-template-columns:repeat(2,1fr);gap:40px;}
+.port-box img{width:100%;height:100%;display:block;margin:0 auto;border:2px solid var(--hover-color);border-radius:20px;box-shadow:var(--neon-box-shadow);transition:.4s;}
+.port-box img:hover{box-shadow:0 0 20px #12f7ff,0 0 30px #12f7ff;transform:scale(1.05);cursor:pointer;}
+.contact{background:var(--second-bg-color);width:100%;}
+.contact form{text-align:center;max-width:50rem;margin:1rem auto;margin-bottom:3rem;}
+.contact form input,.contact form textarea{width:100%;color:var(--text-color);background:var(--bg-color);margin-bottom:.8rem;border:none;outline:none;border-radius:5px;padding:.7rem;transition:.4s;}
+.contact form input:focus,.contact form textarea:focus{box-shadow:var(--neon-box-shadow);scale:1.04;}
+.contact form textarea{resize:none;}
+.formBtn{display:flex;justify-content:center;width:100%;}
+.formBtn .btn{cursor:pointer;font-size:1rem;}
+footer{padding:1.5rem 10%;display:flex;align-items:center;justify-content:space-between;}
+footer p{color:#bdbdbd;}
+footer a{display:inline-flex;justify-content:center;color:var(--text-color);background:var(--hover-color);padding:.6rem;border-radius:5px;}
+footer a i{font-size:1rem;color:var(--second-bg-color)}
+::-webkit-scrollbar{height:0;width:.5rem;}
+::-webkit-scrollbar-track{background:var(--second-bg-color);}
+::-webkit-scrollbar-thumb{background:var(--hover-color);border-radius:5rem;}
+.navlist a.active{color:var(--hover-color);}
+header.sticky{background:var(--bg-color);border-bottom:1px solid var(--second-bg-color);padding:12px 10%;}
+
+/* ============================================================
+   ABOUT.HTML styles
+   ============================================================ */
+.subpage{display:none;}
+.subpage.active-page{display:block;}
+.about-container{padding:140px 10% 50px;max-width:1200px;margin:0 auto;}
+.section-title{text-align:center;margin-bottom:4rem;color:var(--hover-color);}
+.section-title h2{font-weight:700;font-size:var(--normal-font);margin-bottom:1rem;}
+.section-title span{color:#fdfdfd;font-size:.8rem;font-weight:200;letter-spacing:2px;text-transform:uppercase;}
+.about-content2{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:5rem;}
+.about-img{position:relative;text-align:center;}
+.about-img img{max-width:100%;border-radius:20px;box-shadow:var(--neon-box-shadow);border:2px solid var(--hover-color);}
+.about-info{background:var(--second-bg-color);padding:2rem;border-radius:15px;box-shadow:var(--neon-box-shadow);display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:2rem;}
+.about-info .info-box2{text-align:center;padding:1.5rem;border-radius:10px;background:var(--bg-color);transition:transform 0.3s;}
+.about-info .info-box2:hover{transform:translateY(-5px);}
+.about-info .info-box2 i{font-size:2rem;color:var(--hover-color);margin-bottom:1rem;}
+.about-info .info-box2 h3{font-size:1.2rem;margin-bottom:0.5rem;color:var(--hover-color);}
+.about-info .info-box2 p{color:#bdbdbd;font-size:0.9rem;}
+.about-text h3{font-size:1.8rem;margin-bottom:1.5rem;color:var(--hover-color);}
+.about-text p{color:#bdbdbd;margin-bottom:1.5rem;line-height:1.8;}
+.about-text .btn{display:inline-block;padding:12px 28px;margin-top:1rem;}
+.timeline{position:relative;margin:5rem 0;}
+.timeline::before{content:'';position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--hover-color);transform:translateX(-50%);}
+.timeline-item{margin-bottom:50px;position:relative;width:100%;}
+.timeline-content{background:var(--second-bg-color);padding:2rem;border-radius:10px;box-shadow:var(--neon-box-shadow);width:45%;position:relative;}
+.timeline-item:nth-child(odd) .timeline-content{margin-right:auto;}
+.timeline-item:nth-child(even) .timeline-content{margin-left:auto;}
+.timeline-content h3{color:var(--hover-color);margin-bottom:1rem;font-size:1.5rem;}
+.timeline-content p{color:#bdbdbd;margin-bottom:1rem;}
+.timeline-content .date{color:var(--hover-color);font-weight:600;display:block;margin-bottom:0.5rem;}
+.skills-section{margin:5rem 0;}
+.skills-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;}
+.skill-category{background:var(--second-bg-color);padding:2rem;border-radius:15px;box-shadow:var(--neon-box-shadow);}
+.skill-category h3{color:var(--hover-color);margin-bottom:1.5rem;font-size:1.5rem;text-align:center;}
+.skill-list{color:#bdbdbd;}
+.skill-list li{margin-bottom:0.8rem;padding-left:1.5rem;position:relative;}
+.skill-list li::before{content:'▹';color:var(--hover-color);position:absolute;left:0;}
+.testimonials{margin:5rem 0;}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;}
+.testimonial-card{background:var(--second-bg-color);padding:2rem;border-radius:15px;box-shadow:var(--neon-box-shadow);}
+.testimonial-content{color:#bdbdbd;font-style:italic;margin-bottom:1.5rem;line-height:1.6;}
+.testimonial-author{display:flex;align-items:center;}
+.testimonial-author img{width:50px;height:50px;border-radius:50%;margin-right:1rem;border:2px solid var(--hover-color);}
+.author-details h4{color:var(--hover-color);margin-bottom:0.2rem;}
+.author-details p{color:#bdbdbd;font-size:0.9rem;}
+.cta-section{background:var(--second-bg-color);padding:4rem 2rem;border-radius:15px;text-align:center;margin:5rem 0;box-shadow:var(--neon-box-shadow);position:relative;overflow:hidden;}
+.cta-content h2{color:var(--hover-color);font-size:var(--normal-font);margin-bottom:1.5rem;position:relative;z-index:1;}
+.cta-content p{color:#bdbdbd;margin-bottom:2rem;font-size:1.1rem;position:relative;z-index:1;}
+.cta-buttons{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;position:relative;z-index:1;}
+
+/* ============================================================
+   MARKETING.HTML styles
+   ============================================================ */
+.marketing-hero{min-height:100vh;padding:140px 10% 50px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:0.1;}
+.hero-bg svg{width:100%;height:100%;}
+.hero-content{max-width:800px;z-index:1;}
+.hero-content h1{font-size:var(--big-font);font-weight:700;margin-bottom:1.5rem;background:linear-gradient(45deg,var(--hover-color),#ff00ff,#00ffcc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradientShift 5s infinite alternate;}
+.hero-content p{font-size:1.2rem;color:#bdbdbd;margin-bottom:2rem;}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:3rem;flex-wrap:wrap;}
+.stat-item{text-align:center;}
+.stat-number{font-size:2.5rem;font-weight:700;color:var(--hover-color);margin-bottom:0.5rem;}
+.stat-text{font-size:1rem;color:#bdbdbd;}
+.service-details-container{padding:100px 10%;max-width:1200px;margin:0 auto;}
+.service-content{background:var(--second-bg-color);padding:3rem;border-radius:15px;box-shadow:var(--neon-box-shadow);margin-bottom:5rem;position:relative;overflow:hidden;}
+.service-content::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent,rgba(18,247,255,0.1),transparent);transform:rotate(45deg);animation:shine 6s infinite;}
+.service-content p{color:#bdbdbd;margin-bottom:1.5rem;line-height:1.8;position:relative;z-index:1;}
+.service-icon-large{font-size:4rem;color:var(--hover-color);text-align:center;margin-bottom:2rem;display:block;animation:float 3s ease-in-out infinite;}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin:3rem 0;}
+.service-card{background:var(--second-bg-color);padding:2.5rem;border-radius:15px;box-shadow:var(--neon-box-shadow);transition:transform 0.3s,box-shadow 0.3s;position:relative;overflow:hidden;border:1px solid transparent;}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(45deg,transparent,rgba(18,247,255,0.05),transparent);transform:translateX(-100%);transition:transform 0.6s;}
+.service-card:hover{transform:translateY(-10px);box-shadow:0 10px 20px rgba(18,247,255,0.2);border-color:var(--hover-color);}
+.service-card:hover::before{transform:translateX(100%);}
+.service-card i{font-size:2.5rem;color:var(--hover-color);margin-bottom:1.5rem;display:block;}
+.service-card h3{color:var(--hover-color);margin-bottom:1rem;font-size:1.5rem;}
+.service-card p{color:#bdbdbd;margin-bottom:1.5rem;}
+.service-features{margin-top:1.5rem;}
+.service-features li{color:#bdbdbd;margin-bottom:0.5rem;padding-left:1.5rem;position:relative;}
+.service-features li::before{content:'▹';color:var(--hover-color);position:absolute;left:0;}
+.strategy-section{background:var(--second-bg-color);padding:5rem;border-radius:15px;margin:5rem 0;box-shadow:var(--neon-box-shadow);position:relative;overflow:hidden;}
+.strategy-content{position:relative;z-index:1;}
+.strategy-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;margin-top:3rem;}
+.strategy-step{text-align:center;padding:2rem;background:var(--bg-color);border-radius:10px;transition:transform 0.3s;}
+.strategy-step:hover{transform:translateY(-5px);}
+.strategy-step .number{width:50px;height:50px;background:var(--hover-color);color:var(--bg-color);border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:1.5rem;font-weight:700;margin:0 auto 1rem;}
+.strategy-step h3{color:var(--hover-color);margin-bottom:1rem;}
+.strategy-step p{color:#bdbdbd;}
+.results-section{margin:5rem 0;}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+.result-card{background:var(--second-bg-color);padding:2rem;border-radius:10px;text-align:center;box-shadow:var(--neon-box-shadow);transition:transform 0.3s;}
+.result-card:hover{transform:translateY(-5px);}
+.result-card i{font-size:2.5rem;color:var(--hover-color);margin-bottom:1rem;}
+.result-card h3{color:var(--hover-color);margin-bottom:1rem;}
+.result-card p{color:#bdbdbd;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes shine{0%{transform:rotate(45deg) translateX(-100%);}20%{transform:rotate(45deg) translateX(100%);}100%{transform:rotate(45deg) translateX(100%);}}
+@keyframes gradientShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:991px){
+  header,header.sticky{padding:15px 5%;}
+  footer{padding:15px 5%;}
+  section{padding:50px 5%;}
+  .navlist a{padding:8px 15px;}
+  :root{--big-font:2.2rem;--normal-font:1.8rem;--neon-box-shadow:0 0 .8rem #12f7ff;--h2-font:3rem;}
+  .home-content{margin-top:5rem;}
+  .social-icons{margin-top:2rem;}
+  .about-content2{grid-template-columns:1fr;}
+  .about-container{padding:120px 5% 50px;}
+  .service-details-container{padding:120px 5% 50px;}
+  .strategy-section{padding:3rem;}
+}
+@media(max-width:768px){
+  #menu-icon{display:block;transition:.4s ease;}
+  #menu-icon.bx-x{transform:rotate(-180deg);}
+  .portfolio-gallery{display:grid;width:100%;grid-template-columns:1fr;gap:40px;}
+  .navlist{display:flex;position:absolute;top:-1000px;right:0;left:0;flex-direction:column;background:var(--bg-color);text-align:left;padding:0 5%;transition:all .45s ease;}
+  .navlist a{display:block;padding-bottom:1rem;font-size:1rem;}
+  .navlist.open{top:100%;}
+  .home{grid-template-columns:1fr;}
+  .home-image{margin-bottom:5rem;}
+  .liquid-shape{width:80%;left:10%;top:13%;}
+  .about{flex-direction:column-reverse;}
+  .skill-main{grid-template-columns:1fr;}
+  footer p{font-size:.8rem;}
+  .timeline::before{left:20px;}
+  .timeline-content{width:calc(100% - 60px);margin-left:auto !important;}
+  .service-content{padding:2rem;}
+  .services-grid{grid-template-columns:1fr;}
+  .strategy-steps{grid-template-columns:1fr;}
+  .cta-buttons{flex-direction:column;align-items:center;}
+  .strategy-section{padding:2rem;}
+}
+@media(max-width:480px){
+  .marketing-hero{padding:120px 5% 30px;}
+  .service-details-container{padding:100px 5% 30px;}
+  .service-content{padding:1.5rem;}
+  .service-card,.strategy-step{padding:1.5rem;}
+  .hero-stats{flex-direction:column;gap:1.5rem;}
+}
+@media(max-width:420px){
+  html{font-size:80%;}
+  footer p{font-size:.6rem;}
+  .img-about img{width:300px;}
+  .info-about1,.info-about2,.info-about3{display:none;}
+  .img-about p{font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="header">
+  <div class="logo"><span>A</span>DAM.</div>
+  <ul class="navlist">
+    <li><a href="#home" class="nav-link" data-page="home" style="--i:1;">Home</a></li>
+    <li><a href="#about" class="nav-link" data-page="home" style="--i:2;">About</a></li>
+    <li><a href="#services" class="nav-link" data-page="home" style="--i:3;">Services</a></li>
+    <li><a href="#skills" class="nav-link" data-page="home" style="--i:4;">Skills</a></li>
+    <li><a href="#portfolio" class="nav-link" data-page="home" style="--i:5;">Portfolio</a></li>
+    <li><a href="#contact" class="nav-link" data-page="home" style="--i:6;">Contact</a></li>
+  </ul>
+  <div id="menu-icon" class="bx bx-menu"></div>
+</header>
+
+<!-- ================= PAGE PRINCIPALE ================= -->
+<div id="page-home" class="subpage active-page">
+
+  <section id="home" style="--i:1;" class="home">
+    <div class="home-content scroll-scale">
+      <h1>Hi! I'm <span>A</span>DAM <span>A</span>bdelkhalek</h1><br><br>
+      <div class="change-text">
+        <h3>And I'm</h3>
+        <h3>
+          <span class="word">Web&nbsp;Designer</span>
+          <span class="word">Frontend&nbsp;Developer</span>
+          <span class="word">UI/UX&nbsp;Designer</span>
+          <span class="word">Graphic&nbsp;Designer</span>
+        </h3><br><br>
+      </div>
+      <div class="info-box">
+        <div class="email-info">
+          <h5>Email: </h5>
+          <span>abdelkhalekadam20@gmail.com</span>
+        </div>
+      </div>
+      <div class="btn-box">
+        <a href="Portfolio website.pdf" class="btn" download>Download CV</a>
+        <a href="#contact" class="btn">Hire Me Now!</a>
+      </div>
+      <div class="social-icons">
+        <a href="#"><i class="bx bxl-facebook"></i></a>
+        <a href="#"><i class="bx bxl-instagram"></i></a>
+        <a href="#"><i class="bx bxl-linkedin"></i></a>
+        <a href="#"><i class="bx bxl-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="home-image scroll-scale">
+      <div class="img-box">
+        <img src="Images/man3.png" alt="">
+      </div>
+      <div class="liquid-shape">
+        <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%">
+          <path d="" fill="#12f7ff">
+            <animate attributeName="d" dur="10000ms" repeatCount="indefinite" values="M449,309.5Q456,369,391,375Q326,381,288,411.5Q250,442,204.5,425Q159,408,137.5,367.5Q116,327,102.5,288.5Q89,250,80,198.5Q71,147,118,125Q165,103,207.5,73Q250,43,310,43Q370,43,384.5,103.5Q399,164,420.5,207Q442,250,449,309.5Z;M440,308Q451,366,393,381.5Q335,397,292.5,407.5Q250,418,197.5,424.5Q145,431,116.5,387Q88,343,70,296.5Q52,250,61,198Q70,146,112.5,115.5Q155,85,202.5,50Q250,15,290,63Q330,111,368,135.5Q406,160,417.5,205Q429,250,440,308Z;M448,308.5Q453,367,404,400Q355,433,302.5,452.5Q250,472,207.5,434.5Q165,397,116.5,376Q68,355,76.5,302.5Q85,250,81.5,200Q78,150,108,103Q138,56,194,46Q250,36,306.5,45Q363,54,405,95Q447,136,445,193Q443,250,448,308.5Z;"></animate>
+          </path>
+        </svg>
+      </div>
+      <div class="liquid-shape">
+        <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%">
+          <path d="" fill="#12f7ff">
+            <animate attributeName="d" dur="10000ms" repeatCount="indefinite" values="M449,309.5Q456,369,391,375Q326,381,288,411.5Q250,442,204.5,425Q159,408,137.5,367.5Q116,327,102.5,288.5Q89,250,80,198.5Q71,147,118,125Q165,103,207.5,73Q250,43,310,43Q370,43,384.5,103.5Q399,164,420.5,207Q442,250,449,309.5Z;M440,308Q451,366,393,381.5Q335,397,292.5,407.5Q250,418,197.5,424.5Q145,431,116.5,387Q88,343,70,296.5Q52,250,61,198Q70,146,112.5,115.5Q155,85,202.5,50Q250,15,290,63Q330,111,368,135.5Q406,160,417.5,205Q429,250,440,308Z;M448,308.5Q453,367,404,400Q355,433,302.5,452.5Q250,472,207.5,434.5Q165,397,116.5,376Q68,355,76.5,302.5Q85,250,81.5,200Q78,150,108,103Q138,56,194,46Q250,36,306.5,45Q363,54,405,95Q447,136,445,193Q443,250,448,308.5Z;"></animate>
+          </path>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" style="--i:2;" id="about">
+    <div class="img-about scroll-scale">
+      <img src="Images/about-me-pic2.png" alt="">
+      <div class="info-about1"><span>10+</span><p>Years of Experience</p></div>
+      <div class="info-about2"><span>150+</span><p>Projects Completed</p></div>
+      <div class="info-about3"><span>70+</span><p>Happy Clients</p></div>
+    </div>
+    <div class="about-content scroll-scale">
+      <span>Let me introduce myself</span><br>
+      <h2>About Me</h2><br>
+      <h3>A story of good</h3><br>
+      <p>This portfolio showcases my ability to design and develop websites that not only look great but also provide an excellent user experience. Whether it's a simple landing page or a complex web application, I am committed to delivering high-quality work that meets the needs of clients and users alike. Explore my projects to see the culmination of my hard work and dedication to web development</p>
+      <div class="btn-box">
+        <a href="#" class="btn" onclick="showPage('about')">Read More!</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" style="--i:3;" id="services">
+    <div class="main-text">
+      <span>What We can do for You</span>
+      <h2>Our Services</h2>
+    </div>
+    <div class="section-services">
+      <div class="service-box">
+        <i class='bx bxl-sketch service-icon'></i>
+        <h3>Graphic Designer</h3>
+        <p>Specializing in graphic design, I offer creative solutions to enhance brand identities through compelling visuals and innovative design strategies</p>
+        <div class="btn-box service-btn">
+          <a href="#" class="btn" onclick="showPage('about')">Read More</a>
+        </div>
+      </div>
+      <div class="service-box">
+        <i class='bx bxs-briefcase service-icon'></i>
+        <h3>Marketing</h3>
+        <p>Proficient in marketing strategies, I drive growth and engagement by crafting compelling campaigns that resonate with target audiences and achieve business objectives</p>
+        <div class="btn-box service-btn">
+          <a href="#" class="btn" onclick="showPage('marketing')">Read More</a>
+        </div>
+      </div>
+      <div class="service-box">
+        <i class='bx bx-code-alt service-icon'></i>
+        <h3>Front End Development</h3>
+        <p>Experienced in frontend development, I deliver user-centric designs and seamless interfaces to elevate web experiences with cutting-edge technologies</p>
+        <div class="btn-box service-btn">
+          <a href="#" class="btn" onclick="showPage('about')">Read More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="--i:4;" class="skills">
+    <div class="main-text">
+      <span>Technical and Professional</span>
+      <h2>My Skills</h2>
+    </div>
+    <div class="skill-main">
+      <div class="skill-left scroll-scale">
+        <h3>Technical Skills</h3>
+        <div class="skill-bar"><div class="info"><p>HTML</p><p>72%</p></div><div class="bar"><span class="html"></span></div></div>
+        <div class="skill-bar"><div class="info"><p>Figma</p><p>90%</p></div><div class="bar"><span class="figma"></span></div></div>
+        <div class="skill-bar"><div class="info"><p>CSS</p><p>62%</p></div><div class="bar"><span class="css"></span></div></div>
+        <div class="skill-bar"><div class="info"><p>JavaScript</p><p>80%</p></div><div class="bar"><span class="javascript"></span></div></div>
+      </div>
+      <div class="skill-right scroll-scale">
+        <h3>Professional Skills</h3>
+        <div class="proffessional">
+          <div class="box"><div class="circle" data-dots="50" data-percent="90"></div><div class="text"><big>90%</big><small>Team Work</small></div></div>
+          <div class="box"><div class="circle" data-dots="50" data-percent="80"></div><div class="text"><big>80%</big><small>Creativity</small></div></div>
+          <div class="box"><div class="circle" data-dots="50" data-percent="70"></div><div class="text"><big>70%</big><small>Communication</small></div></div>
+          <div class="box"><div class="circle" data-dots="50" data-percent="55"></div><div class="text"><big>55%</big><small>project Management</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" style="--i:5;" class="portfolio">
+    <div class="main-text scroll-scale">
+      <span>What I will do for you</span>
+      <h2>Latest Projects</h2>
+    </div>
+    <div class="container">
+      <div class="portfolio-gallery scroll-bottom">
+        <div class="port-box"><img src="Images/574c848eb9069.jpeg" alt=""></div>
+        <div class="port-box"><img class="th2" src="Images/image10.png" alt=""></div>
+        <div class="port-box"><img src="Images/personal-portfolio-website.jpg" alt=""></div>
+        <div class="port-box"><img src="Images/zyro-pre-made-website-templates.png" alt=""></div>
+        <div class="port-box"><img src="Images/split-screen-web-design-portfolio-template.png" alt=""></div>
+        <div class="port-box"><img src="Images/f972024105052829cf425522a4ab27df.jpg" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="--i:6;" class="contact">
+    <div class="main-text scroll-scale">
+      <span>Ask me Questions</span>
+      <h2>Contact Me</h2>
+    </div>
+    <form action="#" class="scroll-bottom">
+      <input type="text" placeholder="Your Name">
+      <input type="text" placeholder="Your Email">
+      <input type="text" placeholder="Your Address">
+      <input type="text" placeholder="Phone Number">
+      <textarea name="" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
+      <div class="btn-box formBtn"><button type="submit" class="btn">Send Message</button></div>
+    </form>
+  </section>
+
+  <footer>
+    <p class="scroll-scale">Copyright &copy; 2025 by Adam Abdelkhalek || All Rights Reserved</p>
+    <a href="#home"><i class="bx bx-up-arrow-alt"></i></a>
+  </footer>
+</div><!-- /page-home -->
+
+<!-- ================= PAGE ABOUT ================= -->
+<div id="page-about" class="subpage">
+  <div class="about-container">
+    <div class="section-title">
+      <span>Let me introduce myself</span>
+      <h2>About Me</h2>
+    </div>
+
+    <div class="about-content2">
+      <div class="about-img">
+        <img src="Images/about-me-pic2.png" alt="About Adam">
+        <div class="about-info">
+          <div class="info-box2"><i class='bx bx-briefcase'></i><h3>10+</h3><p>Years of Experience</p></div>
+          <div class="info-box2"><i class='bx bx-check-circle'></i><h3>150+</h3><p>Projects Completed</p></div>
+          <div class="info-box2"><i class='bx bx-smile'></i><h3>70+</h3><p>Happy Clients</p></div>
+          <div class="info-box2"><i class='bx bx-star'></i><h3>5.0</h3><p>Client Rating</p></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <h3>A story of good</h3>
+        <p>Hello! I'm Adam Abdelkhalek, a passionate web designer, frontend developer, and UI/UX designer with over 10 years of experience in creating stunning digital experiences. My journey in web development started with a curiosity for how things work on the internet, and it has evolved into a lifelong passion for crafting beautiful, functional websites.</p>
+        <p>I specialize in creating user-centric designs that not only look great but also provide excellent user experiences. From concept to execution, I handle every aspect of the design and development process, ensuring that every project I work on exceeds expectations.</p>
+        <p>My approach combines creativity with technical expertise, allowing me to deliver solutions that are both visually compelling and strategically sound. Whether it's a simple landing page or a complex web application, I am committed to delivering high-quality work that meets the needs of clients and users alike.</p>
+        <a href="#" class="btn" onclick="showPage('home')">Back to Home</a>
+      </div>
+    </div>
+
+    <div class="section-title"><span>My Journey</span><h2>Experience Timeline</h2></div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-content"><span class="date">2020 - Present</span><h3>Senior Frontend Developer</h3><p>Leading development of complex web applications and mentoring junior developers.</p></div></div>
+      <div class="timeline-item"><div class="timeline-content"><span class="date">2016 - 2020</span><h3>UI/UX Designer</h3><p>Designed user interfaces for various clients, focusing on user experience and accessibility.</p></div></div>
+      <div class="timeline-item"><div class="timeline-content"><span class="date">2013 - 2016</span><h3>Graphic Designer</h3><p>Created visual identities and marketing materials for businesses of all sizes.</p></div></div>
+    </div>
+
+    <div class="skills-section">
+      <div class="section-title"><span>What I'm good at</span><h2>My Skills</h2></div>
+      <div class="skills-container">
+        <div class="skill-category"><h3>Frontend</h3><ul class="skill-list"><li>HTML5 &amp; CSS3</li><li>JavaScript (ES6+)</li><li>React.js</li><li>Vue.js</li><li>Responsive Design</li></ul></div>
+        <div class="skill-category"><h3>Design</h3><ul class="skill-list"><li>UI/UX Design</li><li>Figma</li><li>Adobe XD</li><li>Photoshop</li><li>Illustrator</li></ul></div>
+        <div class="skill-category"><h3>Other</h3><ul class="skill-list"><li>Git &amp; GitHub</li><li>SEO Optimization</li><li>Performance Tuning</li><li>Marketing Strategy</li><li>Project Management</li></ul></div>
+      </div>
+    </div>
+
+    <div class="testimonials">
+      <div class="section-title"><span>What clients say</span><h2>Testimonials</h2></div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card"><div class="testimonial-content">"Adam delivered an outstanding website that exceeded our expectations. His attention to detail and creative vision truly set our brand apart."</div><div class="testimonial-author"><img src="Images/man3.png" alt="Client"><div class="author-details"><h4>John Doe</h4><p>CEO, TechCorp</p></div></div></div>
+        <div class="testimonial-card"><div class="testimonial-content">"Working with Adam was a game-changer for our business. His designs are not only beautiful but also highly functional and user-friendly."</div><div class="testimonial-author"><img src="Images/man3.png" alt="Client"><div class="author-details"><h4>Jane Smith</h4><p>Founder, StartUp Inc</p></div></div></div>
+      </div>
+    </div>
+
+    <div class="cta-section"><div class="cta-content"><h2>Let's Work Together</h2><p>Ready to bring your ideas to life? Let's create something amazing together.</p><div class="cta-buttons"><a href="#" class="btn" onclick="showPage('home')">Get in Touch</a><a href="#" class="btn" onclick="showPage('home')">View Portfolio</a></div></div></div>
+  </div>
+  <footer><p class="scroll-scale">Copyright &copy; 2025 by Adam Abdelkhalek || All Rights Reserved</p><a href="#" onclick="showPage('home')"><i class="bx bx-up-arrow-alt"></i></a></footer>
+</div><!-- /page-about -->
+
+<!-- ================= PAGE MARKETING ================= -->
+<div id="page-marketing" class="subpage">
+  <section class="marketing-hero">
+    <div class="hero-bg">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path fill="rgba(18, 247, 255, 0.05)" d="M25,25 a20,20 0 1,1 40,0 a20,20 0 1,1 -40,0"/>
+        <path fill="rgba(18, 247, 255, 0.03)" d="M75,75 a15,15 0 1,1 30,0 a15,15 0 1,1 -30,0"/>
+        <path fill="rgba(18, 247, 255, 0.07)" d="M10,50 a10,10 0 1,1 20,0 a10,10 0 1,1 -20,0"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <h1>Strategic Marketing Solutions</h1>
+      <p>Driving growth and engagement through data-driven marketing strategies that deliver measurable results and maximize ROI.</p>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-number">75%</div><div class="stat-text">Average ROI Increase</div></div>
+        <div class="stat-item"><div class="stat-number">200%</div><div class="stat-text">Lead Generation Growth</div></div>
+        <div class="stat-item"><div class="stat-number">5M+</div><div class="stat-text">Audience Reached</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-details-container">
+    <div class="section-title"><span>Data-Driven Marketing</span><h2>Marketing Excellence</h2></div>
+    <div class="service-content">
+      <i class='bx bx-trending-up service-icon-large'></i>
+      <p>As a results-driven marketing specialist, I develop comprehensive marketing strategies that connect brands with their target audiences and drive sustainable growth. With expertise in both digital and traditional marketing channels, I create campaigns that deliver measurable results and maximize return on investment.</p>
+      <p>My marketing approach combines creativity with analytics, ensuring that every campaign is not only visually compelling but also strategically sound. From market research and audience analysis to campaign execution and performance tracking, I handle every aspect of the marketing process.</p>
+      <p>I stay at the forefront of marketing trends and technologies, continuously adapting strategies to leverage new opportunities and overcome emerging challenges in the ever-evolving marketing landscape.</p>
+    </div>
+
+    <div class="section-title"><span>Comprehensive Solutions</span><h2>Marketing Services</h2></div>
+    <div class="services-grid">
+      <div class="service-card"><i class='bx bx-search-alt'></i><h3>SEO Optimization</h3><p>Improve your search engine visibility and organic traffic with comprehensive SEO strategies.</p><ul class="service-features"><li>Keyword Research</li><li>On-Page Optimization</li><li>Technical SEO</li><li>Content Strategy</li></ul></div>
+      <div class="service-card"><i class='bx bxl-google'></i><h3>PPC Advertising</h3><p>Drive immediate traffic and conversions with targeted pay-per-click advertising campaigns.</p><ul class="service-features"><li>Google Ads Management</li><li>Social Media Ads</li><li>Remarketing Campaigns</li><li>Conversion Optimization</li></ul></div>
+      <div class="service-card"><i class='bx bxs-megaphone'></i><h3>Social Media Marketing</h3><p>Build brand awareness and engagement through strategic social media presence.</p><ul class="service-features"><li>Content Strategy</li><li>Community Management</li><li>Influencer Partnerships</li><li>Performance Analytics</li></ul></div>
+      <div class="service-card"><i class='bx bx-mail-send'></i><h3>Email Marketing</h3><p>Nurture leads and drive conversions with targeted email campaigns.</p><ul class="service-features"><li>Automation Sequences</li><li>Segmentation Strategies</li><li>A/B Testing</li><li>Performance Tracking</li></ul></div>
+      <div class="service-card"><i class='bx bx-line-chart'></i><h3>Content Marketing</h3><p>Attract and engage your audience with valuable, relevant content.</p><ul class="service-features"><li>Content Strategy</li><li>Blog Creation</li><li>Video Content</li><li>Content Distribution</li></ul></div>
+      <div class="service-card"><i class='bx bx-analytics'></i><h3>Analytics &amp; Reporting</h3><p>Measure performance and optimize strategies with comprehensive analytics.</p><ul class="service-features"><li>KPI Development</li><li>Performance Dashboards</li><li>ROI Analysis</li><li>Strategic Recommendations</li></ul></div>
+    </div>
+
+    <div class="section-title"><span>Proven Methodology</span><h2>Marketing Process</h2></div>
+    <div class="strategy-section">
+      <div class="strategy-content">
+        <div class="strategy-steps">
+          <div class="strategy-step"><div class="number">1</div><h3>Research &amp; Analysis</h3><p>Comprehensive market research and audience analysis to inform strategy development.</p></div>
+          <div class="strategy-step"><div class="number">2</div><h3>Strategy Development</h3><p>Creating data-driven marketing strategies tailored to your business objectives.</p></div>
+          <div class="strategy-step"><div class="number">3</div><h3>Implementation</h3><p>Executing campaigns across selected channels with precision and attention to detail.</p></div>
+          <div class="strategy-step"><div class="number">4</div><h3>Optimization</h3><p>Continuous monitoring and optimization based on performance data and insights.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title"><span>Measurable Impact</span><h2>Marketing Results</h2></div>
+    <div class="results-section">
+      <div class="results-grid">
+        <div class="result-card"><i class='bx bx-group'></i><h3>Audience Growth</h3><p>Average 150% increase in targeted audience reach across platforms.</p></div>
+        <div class="result-card"><i class='bx bx-conversation'></i><h3>Engagement Rate</h3><p>3x higher engagement rates compared to industry benchmarks.</p></div>
+        <div class="result-card"><i class='bx bx-dollar-circle'></i><h3>ROI Improvement</h3><p>Average 75% increase in marketing return on investment.</p></div>
+        <div class="result-card"><i class='bx bx-trending-up'></i><h3>Conversion Rate</h3><p>2.5x higher conversion rates through optimized campaigns.</p></div>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <div class="cta-content">
+        <h2>Ready to Transform Your Marketing?</h2>
+        <p>Let's develop a results-driven marketing strategy that will accelerate your business growth and maximize your ROI.</p>
+        <div class="cta-buttons">
+          <a href="#" class="btn" onclick="showPage('home')">Start a Project</a>
+          <a href="#" class="btn" onclick="showPage('home')">View Portfolio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer><p class="scroll-scale">Copyright &copy; 2025 ADAM. All Rights Reserved.</p><a href="#" onclick="showPage('home')"><i class="bx bx-up-arrow-alt"></i></a></footer>
+</div><!-- /page-marketing -->
+
+<script>
+/* ============================================================
+   MAIN.JS (page principale)
+   ============================================================ */
+let words = document.querySelectorAll(".word");
+words.forEach((word) => {
+  let letters = word.textContent.split("");
+  word.textContent = "";
+  letters.forEach((letter) => {
+    let span = document.createElement("span");
+    span.textContent = letter;
+    span.className = "letter";
+    word.append(span);
+  });
+});
+
+let currentWordIndex = 0;
+let maxWordIndex = words.length - 1;
+words[currentWordIndex].style.opacity = "1";
+
+let changeText = () => {
+  let currentWord = words[currentWordIndex];
+  let nextWord = currentWordIndex === maxWordIndex ? words[0] : words[currentWordIndex + 1];
+
+  Array.from(currentWord.children).forEach((letter, i) => {
+    setTimeout(() => { letter.className = "letter out"; }, i * 80);
+  });
+
+  nextWord.style.opacity = "1";
+  Array.from(nextWord.children).forEach((letter, i) => {
+    letter.className = "letter behind";
+    setTimeout(() => { letter.className = "letter in"; }, 340 + i * 80);
+  });
+
+  currentWordIndex = currentWordIndex === maxWordIndex ? 0 : currentWordIndex + 1;
+};
+
+changeText();
+setInterval(changeText, 3000);
+
+const circles = document.querySelectorAll('.circle');
+circles.forEach(elem => {
+  var dots = elem.getAttribute("data-dots");
+  var marked = elem.getAttribute("data-percent");
+  var percent = Math.floor(dots * marked / 100);
+  var points = "";
+  var rotate = 360 / dots;
+
+  for (let i = 0; i < dots; i++) {
+    points += `<div class="points" style="--i:${i}; --rot:${rotate}deg"></div>`;
+  }
+  elem.innerHTML = points;
+
+  const pointsMarked = elem.querySelectorAll('.points');
+  for (let i = 0; i < percent; i++) {
+    pointsMarked[i].classList.add('marked');
+  }
+});
+
+let menuLi = document.querySelectorAll('header ul li a');
+let section = document.querySelectorAll('section');
+
+function activeMenu() {
+  let len = section.length;
+  while (--len && window.scrollY + 97 < section[len].offsetTop) {}
+  menuLi.forEach(sec => sec.classList.remove("active"));
+  menuLi[len].classList.add("active");
+}
+activeMenu();
+window.addEventListener("scroll", activeMenu);
+
+const header = document.querySelector("header");
+window.addEventListener("scroll", function() {
+  header.classList.toggle("sticky", window.scrollY > 50);
+});
+
+let menuIcon = document.querySelector("#menu-icon");
+let navlist = document.querySelector(".navlist");
+
+menuIcon.onclick = () => {
+  menuIcon.classList.toggle("bx-x");
+  navlist.classList.toggle("open");
+};
+window.onscroll = () => {
+  menuIcon.classList.remove("bx-x");
+  navlist.classList.remove("open");
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show-items");
+    } else {
+      entry.target.classList.remove("show-items");
+    }
+  });
+});
+const scrollScale = document.querySelectorAll(".scroll-scale");
+scrollScale.forEach((el) => observer.observe(el));
+
+const scrollBottom = document.querySelectorAll(".scroll-bottom");
+scrollBottom.forEach((el) => observer.observe(el));
+
+const scrollTop = document.querySelectorAll(".scroll-top");
+scrollTop.forEach((el) => observer.observe(el));
+
+/* ============================================================
+   Navigation entre les pages (home / about / marketing)
+   ============================================================ */
+function showPage(page) {
+  document.querySelectorAll('.subpage').forEach(p => p.classList.remove('active-page'));
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active-page');
+  window.scrollTo(0, 0);
+  // mettre à jour le menu actif
+  const navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('data-page') === page && page === 'home');
+  });
+}
+
+// Empêcher le saut par défaut pour les liens "#" utilisés dans les boutons internes
+document.addEventListener('DOMContentLoaded', () => {
+  const navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      const page = this.getAttribute('data-page');
+      if (page && page !== 'home') {
+        e.preventDefault();
+        showPage(page);
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
